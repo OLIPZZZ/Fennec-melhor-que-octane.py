@@ -1,0 +1,106 @@
+import time
+# Biblioteca externa 'rich' para estilização avançada no terminal (pesquisa e autonomia como pedido pelo octa na websec)
+from rich.console import Console
+from rich.panel import Panel
+from rich.progress import track
+from rich.prompt import Prompt
+
+# Instancia o console para permitir os prints coloridos lgbts
+console = Console()
+
+def exibir_aviso_legal():
+    """
+    Exibe o aviso legal obrigatório para projetos temáticos de cybersec.
+    Requisito da regra: Projetos de cybersec devem ter documentação e aviso legal extra.
+    """
+    aviso = """
+    [bold red]AVISO LEGAL E DE ÉTICA (DISCLAIMER)[/bold red]
+    Este sistema (RL-SecOS) foi desenvolvido estritamente para fins educacionais e de 
+    auditoria de segurança automotiva virtual. O autor não se responsabiliza pelo uso 
+    indevido dessas informações para oprimir jogadores de Octane nas rankeadas.
+    [bold yellow]Uso estritamente White Hat.[/bold yellow]
+    """
+    # Cria um painel visual em volta do texto, chamar atenção sempre eh bom
+    console.print(Panel(aviso, title="⚠️ SYSTEM WARNING", border_style="red"))
+
+def analisar_seguranca(carro: str):
+    """
+    Analisa o nível de segurança e projeta o rank baseado no chassi escolhido pelo alvo.
+    Utiliza condicionais para determinar o output de acordo com o carro.
+    """
+    # Limpa a string e deixa tudo minúsculo para evitar erros de digitação pois as vezes uns newba podem digitar errado
+    carro = carro.strip().lower()
+    
+    console.print(f"\n[cyan]Iniciando varredura de vulnerabilidades no chassi '{carro}'...[/cyan]")
+    
+    # Simula um hack/carregamento no terminal usando a função 'track' da biblioteca rich
+    for _ in track(range(100), description="[green]Analisando pacotes de rede do alvo...[/green]"):
+        time.sleep(0.02) # Pausa mínima para dar o efeito visual de carregamento
+        
+    # Lógica central de Pergunta e Resposta disfarçada de auditoria
+    if carro == "fennec":
+        resultado = """
+        [bold green]STATUS: SEGURO (NÍVEL MÁXIMO)[/bold green]
+        - Vulnerabilidades: Nenhuma detectada. Hitbox perfeitamente alinhada ao chassi visual.
+        - Projeção de Rank: Mínimo [bold purple]Champion 2[/bold purple] em 1 ano de jogo.
+        - Conclusão: Sistema impenetrável. Mecânica sólida e rotação segura.
+        """
+        cor = "green"
+    elif carro == "octane":
+        resultado = """
+        [bold red]STATUS: CRÍTICO (NÃO SEGURO)[/bold red]
+        - Vulnerabilidades: Excesso de tryhard, risco altíssimo de whiff em open net.
+        - Projeção de Rank: Hard stuck Diamond 3.
+        - Conclusão: Brechas graves de segurança na defesa. Recomenda-se troca de chassi imediata.
+        """
+        cor = "red"
+    elif carro == "dominus":
+        resultado = """
+        [bold yellow]STATUS: RISCO MODERADO[/bold yellow]
+        - Vulnerabilidades: Foco excessivo em freestyle, aéreos desnecessários e pouca defesa.
+        - Projeção de Rank: Grand Champion (se acertar o flip reset) ou Platinum (se errar).
+        - Conclusão: Segurança do sistema depende puramente da mecânica do usuário.
+        """
+        cor = "yellow"
+    elif carro == "merc":
+        resultado = """
+        [bold blue]STATUS: FIREWALL ABSOLUTO[/bold blue]
+        - Vulnerabilidades: Nenhuma. Uma verdadeira parede móvel.
+        - Projeção de Rank: SSL (Supersonic Legend) focado apenas em demolições (bumps).
+        - Conclusão: Oponente neutralizado por intimidação física.
+        """
+        cor = "blue"
+    else:
+        resultado = f"""
+        [bold magenta]STATUS: DESCONHECIDO[/bold magenta]
+        - Chassi '{carro}' não reconhecido pelo banco de dados do servidor.
+        - Conclusão: Realize uma auditoria manual. O alvo pode estar usando carros de DLC duvidosos.
+        """
+        cor = "magenta"
+        
+    # Imprime o resultado final da análise em um painel customizado
+    console.print(Panel(resultado, title="📊 RELATÓRIO DE AUDITORIA", border_style=cor))
+
+def main():
+    """Função principal que gerencia o fluxo em loop do programa."""
+    console.clear() # Limpa a tela do terminal para imersão
+    exibir_aviso_legal()
+    time.sleep(2) # Pausa dramática para a pessoa ler o aviso
+    
+    console.print("\n[bold green]> Iniciando RL-SecOS v1.0...[/bold green]")
+    
+    # Loop infinito para manter o programa rodando até o usuário decidir sair
+    while True:
+        # Prompt customizado da biblioteca rich
+        carro_escolhido = Prompt.ask("\n[bold cyan]Insira o nome do carro alvo (ou digite 'sair')[/bold cyan]")
+        
+        if carro_escolhido.lower() == 'sair':
+            console.print("[bold red]Desconectando do servidor... Sistema encerrado.[/bold red]")
+            break
+            
+        analisar_seguranca(carro_escolhido)
+
+# Garante que o script só rode quando executado diretamente
+if __name__ == "__main__":
+    main()
+
